@@ -1,0 +1,7 @@
+
+    (defwindow bar
+      :monitor 0
+      :geometry (geometry :x "0%" :y "20px" :width "90%" :height "30px" :anchor "top center")
+      :stacking "fg"
+      :windowtype "dock"
+      "WangaDangDang")

@@ -1,0 +1,119 @@
+{
+  "position": "top",
+  "spacing": 4,
+  "modules-left": [
+    "niri/workspaces"
+  ],
+  "modules-center": [
+    "clock",
+    "custom/weather"
+  ],
+  "modules-right": [
+    "tray",
+    "mpris",
+    "network",
+    "battery",
+    "pulseaudio",
+    "custom/reload-waybar"
+  ],
+  "margin-top": 4,
+  "margin-left": 4,
+  "margin-right": 4,
+  "margin-bottom": 0,
+  "group/tray": {
+    "orientation": "horizontal",
+    "drawer": {
+      "transition-duration": 500,
+      "transition-left-to-right": false,
+      "click-to-reveal": false
+    },
+    "modules": [
+      "custom/traybutton",
+      "tray",
+    ],
+  },
+  "tray": {
+    "icon-size": 21,
+    "spacing": 10
+  },
+  "clock": {
+    "format": "{:%a %b %d %H:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "on-click": ""
+  },
+  "custom/weather": {
+    "exec": "python ~/.config/waybar/waybar-wttr.py",
+    "interval": 1800,
+    "return-type": "json",
+    "format-icons": [
+      "",
+      ""
+    ],
+    "tooltip": true,
+  },
+  "custom/traybutton": {
+    "format": "",
+    "tooltip": false
+  },
+  "network": {
+    "format-wifi": "  {signalStrength}%",
+    "format-ethernet": "",
+    "format-disconnected": "⚠ Disconnected",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "Connected to Ethernet",
+    "tooltip-format-disconnected": "Disconnected",
+    "format-icons": [
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "⚡ {capacity}%",
+    "format-plugged": "🔌 {capacity}%",
+    "format-alt": "{time} {icon}",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "tooltip": true,
+    "tooltip-format": "{time} remaining"
+  },
+  "pulseaudio": {
+    "format": "  {volume}%",
+    "format-muted": ""
+    // "on-click": "kitty pulsemixer"
+  },
+  "mpris": {
+    "format": "{player_icon} {title}",
+    "max-length": 25,
+    "player-icons": {
+      "default": "󰎆 ",
+      "cmus": " ",
+      "mpv": "🎵",
+      "vlc": "🎬",
+      "spotify": " "
+    }
+  },
+  "custom/exit": {
+    "format": "",
+    "on-click": "~/.config/rofi/scripts/powermenu.sh",
+    "on-click-right": "hyprlock",
+    "tooltip-format": "Left: Power menu\nRight: Lock screen"
+  },
+  "custom/reload-waybar": {
+    "format": "", // Font Awesome icon for reload, or any other character/text
+    "on-click": "pkill -SIGUSR2 waybar", // Reloads Waybar config
+    // Alternative for full restart: "on-click": "killall waybar && waybar &"
+    "on-click-right": "killall waybar && waybar &" // Example for right-click action
+  },
+}

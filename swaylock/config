@@ -1,0 +1,55 @@
+# === Background & Effects ===
+
+# Use a wallpaper as the background
+image=/home/smg/Wallpapers/backiee-246954-landscape.png
+
+# Apply blur (similar to Hyprlock's blur_passes)
+effect-blur=7x3
+
+# Optional: Slight pixelation or vibrancy simulation (off here)
+# effect-pixelate=2
+
+# Dim background (simulate "brightness = 0.5")
+fade-in=0.3
+
+# === Clock and Date ===
+
+clock
+timestr=%-I:%M
+datestr=%A, %B %d
+
+# Always display time/date (even while typing)
+display-time
+display-date
+
+# === Font ===
+font=JetBrains Mono
+font-size=24
+
+# === Colors ===
+
+# Transparent inner ring and background
+inside-color=00000040
+ring-color=00000060
+line-color=00000000
+separator-color=00000000
+text-color=F2F3F4FF
+key-hl-color=CC8822FF
+bs-hl-color=FF0000FF
+
+# No indicator ring
+indicator-radius=0
+indicator-thickness=0
+indicator-idle-visible=false
+
+# === Password Input ===
+
+# Show dots as you type
+show-failed-attempts
+show-keyboard-layout
+ignore-empty-password
+disable-caps-lock-text
+
+# === Screenshot and Blur on Lock ===
+
+screenshot
